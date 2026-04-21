@@ -7,7 +7,7 @@ import TimerRing from "@/components/TimerRing";
 import DurationPicker from "@/components/DurationPicker";
 import SoundSettings from "@/components/SoundSettings";
 import { useTimer } from "@/hooks/useTimer";
-import { useSound } from "@/hooks/useSound";
+import { useSound, AmbientSound } from "@/hooks/useSound";
 import { useSessionLog } from "@/hooks/useSessionLog";
 
 export default function Home() {
@@ -48,7 +48,7 @@ export default function Home() {
     reset();
   }
 
-  function handleAmbientChange(newSound: Parameters<typeof setAmbientSound>[0]) {
+  function handleAmbientChange(newSound: AmbientSound) {
     setAmbientSound(newSound);
     if (state === "running") {
       startAmbient(newSound, volume);
